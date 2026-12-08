@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VPN Traffic AI - Security & Evaluation Report</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #0b1120; color: #e2e8f0; padding: 24px; }
+  h1, h2 { color: #38bdf8; }
+  .card { background: #1e293b; padding: 16px; border-radius: 8px; margin-bottom: 16px; }
+  pre { background: #0f172a; padding: 12px; border-radius: 6px; overflow-x: auto; }
+</style>
+</head>
+<body>
+  <h1>AI-Powered VPN Encrypted Traffic Classification & Threat Detection Report</h1>
+  <p>Generated on: 2026-12-06 22:12:23</p>
+  <div class="card">
+    <h2>Traffic & Alert Summary</h2>
+    <ul>
+      <li>Total Analyzed Flows: <strong>1</strong></li>
+      <li>VPN/Encrypted Flagged Flows: <strong>1</strong></li>
+      <li>Anomalous Flows: <strong>0</strong></li>
+      <li>Total Recorded Alerts: <strong>5</strong></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Model Evaluation & Notes</h2>
+    <pre>{
+  "dataset_type": "Prototype Synthetic Flow Dataset (Lab Simulation)",
+  "dataset_note": "Real-world deployment/evaluation can plug in labelled datasets like ISCX VPN-nonVPN using the same feature schema.",
+  "total_samples": 1260,
+  "train_samples": 1008,
+  "test_samples": 252,
+  "classes": [
+    "Browsing",
+    "Chat",
+    "File Transfer",
+    "Streaming",
+    "VoIP"
+  ],
+  "selected_classifier": "XGBoost",
+  "models": {
+    "Random Forest": {
+      "accuracy": 0.8889,
+      "precision_weighted": 0.8885,
+      "recall_weighted": 0.8889,
+      "f1_weighted": 0.8885,
+      "confusion_matrix": [
+        [
+          48,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          47,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          40,
+          9,
+          0
+        ],
+        [
+          1,
+          0,
+          7,
+          42,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          47
+        ]
+      ]
+    },
+    "XGBoost": {
+      "accuracy": 0.9087,
+      "precision_weighted": 0.9085,
+      "recall_weighted": 0.9087,
+      "f1_weighted": 0.9084,
+      "confusion_matrix": [
+        [
+          49,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          47,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          42,
+          7,
+          0
+        ],
+        [
+          1,
+          0,
+          5,
+          44,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          0,
+          47
+        ]
+      ]
+    }
+  },
+  "anomaly_detector": {
+    "algorithm": "Isolation Forest",
+    "contamination": 0.08
+  }
+}</pre>
+  </div>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VPN Traffic AI - Security & Evaluation Report</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #0b1120; color: #e2e8f0; padding: 24px; }
+  h1, h2 { color: #38bdf8; }
+  .card { background: #1e293b; padding: 16px; border-radius: 8px; margin-bottom: 16px; }
+  pre { background: #0f172a; padding: 12px; border-radius: 6px; overflow-x: auto; }
+</style>
+</head>
+<body>
+  <h1>AI-Powered VPN Encrypted Traffic Classification & Threat Detection Report</h1>
+  <p>Generated on: 2026-12-08 14:38:40</p>
+  <div class="card">
+    <h2>Traffic & Alert Summary</h2>
+    <ul>
+      <li>Total Analyzed Flows: <strong>0</strong></li>
+      <li>VPN/Encrypted Flagged Flows: <strong>0</strong></li>
+      <li>Anomalous Flows: <strong>0</strong></li>
+      <li>Total Recorded Alerts: <strong>0</strong></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Model Evaluation & Notes</h2>
+    <pre>{
+  "dataset_type": "Prototype Synthetic Flow Dataset (Lab Simulation)",
+  "dataset_note": "Supports external labelled flow CSVs and raw PCAP ingestion using the same 11-feature schema.",
+  "total_samples": 1575,
+  "train_samples": 1260,
+  "test_samples": 315,
+  "classes": [
+    "Browsing",
+    "Chat",
+    "File Transfer",
+    "Streaming",
+    "VoIP"
+  ],
+  "selected_classifier": "XGBoost",
+  "feature_importance": {
+    "mean_packet_size": 0.2681,
+    "total_bytes": 0.1426,
+    "packet_count": 0.1156,
+    "flow_duration": 0.1142,
+    "mean_iat": 0.1092,
+    "dst_port": 0.1021,
+    "bytes_per_sec": 0.0667,
+    "packets_per_sec": 0.0283,
+    "std_iat": 0.0212,
+    "std_packet_size": 0.0188,
+    "src_port": 0.0133
+  },
+  "models": {
+    "Random Forest": {
+      "accuracy": 0.9238,
+      "precision_weighted": 0.9277,
+      "recall_weighted": 0.9238,
+      "f1_weighted": 0.924,
+      "roc_auc_ovr": 0.992,
+      "cv_5fold_f1_mean": 0.904,
+      "confusion_matrix": [
+        [
+          59,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          61,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          59,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          52,
+          2
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          60
+        ]
+      ]
+    },
+    "XGBoost": {
+      "accuracy": 0.9365,
+      "precision_weighted": 0.9418,
+      "recall_weighted": 0.9365,
+      "f1_weighted": 0.9365,
+      "roc_auc_ovr": 0.9956,
+      "cv_5fold_f1_mean": 0.9067,
+      "confusion_matrix": [
+        [
+          60,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          61,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          62,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          9,
+          52,
+          1
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          60
+        ]
+      ]
+    },
+    "Hybrid Ensemble (RF+XGB+ET)": {
+      "accuracy": 0.9365,
+      "precision_weighted": 0.9415,
+      "recall_weighted": 0.9365,
+      "f1_weighted": 0.9365,
+      "roc_auc_ovr": 0.9943,
+      "cv_5fold_f1_mean": 0.9082,
+      "confusion_matrix": [
+        [
+          60,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          61,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          62,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          52,
+          2
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          60
+        ]
+      ]
+    }
+  },
+  "anomaly_detector": {
+    "algorithm": "Scaled Isolation Forest",
+    "contamination": 0.08
+  }
+}</pre>
+  </div>
+</body>
+</html>

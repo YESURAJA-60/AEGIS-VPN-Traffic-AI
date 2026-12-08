@@ -1,0 +1,1 @@
+id,timestamp,src_ip,dst_ip,src_port,dst_port,protocol,packet_count,total_bytes,flow_duration,mean_iat,is_vpn,vpn_confidence,predicted_category,category_confidence,is_anomaly,anomaly_score,threat_level

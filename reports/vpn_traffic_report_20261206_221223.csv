@@ -1,0 +1,2 @@
+id,timestamp,src_ip,dst_ip,src_port,dst_port,protocol,packet_count,total_bytes,flow_duration,mean_iat,is_vpn,vpn_confidence,predicted_category,category_confidence,is_anomaly,anomaly_score,threat_level
+1,2026-12-06 22:05:55,192.168.1.10,8.8.8.8,0,0,UDP,1,0,0.0,0.0,1,0.0,Streaming,0.0,0,0.0,LOW
